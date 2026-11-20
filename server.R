@@ -249,6 +249,7 @@ function(input, output, session) {
         to a taut string", strong("unwinding from a fixed circle"),"\n*Note: R is unused"
       )
     }
+
   })
 
   output$plot <- renderPlot({

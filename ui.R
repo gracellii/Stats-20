@@ -370,7 +370,10 @@ fluidPage(
         "Curve type",
         choices = c(
           "Hypotrochoid" = "hypo",
-          "Epitrochoid" = "epi"
+          "Epitrochoid" = "epi",
+          "Pericycloid"= "peri",
+          "Evolvent" = "evol",
+          "Cycloid" = "cyc"
         )
       ),
       uiOutput("curve_description"),
@@ -384,16 +387,12 @@ fluidPage(
 
       sliderInput(
         "r", "Rolling-circle radius (r)",
-        min = 0.1, max = 5, value = 1, step = 0.1
+        min = 0.1, max = 10, value = 1, step = 0.1
       ),
 
       sliderInput(
-        "d",
-        "Tracing-point distance",
-        min = 0,
-        max = 5,
-        value = 1,
-        step = 0.1
+        "d", "Tracing-point distance",
+        min = 0, max = 10, value = 1, step = 0.1
       ),
 
       h4("Appearance"),
@@ -418,35 +417,12 @@ fluidPage(
       div(
         class = "plot-card",
 
-        plotOutput(
-          "plot",
-          height = "550px"
-        ),
-
-        sliderInput(
-          "duration",
-          "Duration to complete the entire curve",
-          min = 1,
-          max = 100,
-          value = 10,
-          step = 1,
-          post = " s",
-          width = "100%"
-        ),
-
-        sliderInput(
-          "time",
-          "Time elapsed",
-          min = 0,
-          max = 10,
-          value = 0,
-          step = 0.1,
-          post = " s",
-          width = "100%"
-        ),
-
-        uiOutput("play_pause_button")
-      )
+      sliderInput(
+        "time", "Time elapsed",
+        min = 0, max = 10, value = 0, step = 0.1,
+        post = " s"
+      ),
+      actionButton("play_pause", "Play", icon = icon("play"))
     )
   ),    
   tags$style(HTML("
