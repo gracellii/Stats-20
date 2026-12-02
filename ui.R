@@ -57,8 +57,55 @@ fluidPage(
         "Trace circumference (d = r)"
       ),
       h4("Appearance"),
+      #michele adding
+      wellPanel(
+        style = "padding: 12px; margin-top: 12px; margin-bottom: 14px; background-color: #F8FAFC;",
+        h5("Curve Exploration Guide", style = "margin-top: 0; font-weight: 600;"),
+        radioButtons(
+          "ui_ratio_focus",
+          "Parameter focus",
+          choices = c(
+            "Ratio R / r" = "ratio",
+            "Tracing offset d" = "offset",
+            "Full animation speed" = "speed"
+          ),
+          selected = "ratio"
+        ),
+        sliderInput(
+          "ui_zoom_note",
+          "Suggested visual scale note (x)",
+          min = 0.5,
+          max = 3.0,
+          value = 1.0,
+          step = 0.5
+        ),
+        helpText(
+          "UI note: Adjusting these reference controls helps organize ",
+          "what you are inspecting before changing parameters above."
+        ),
+        tags$ul(
+          style = "padding-left: 18px; margin-bottom: 6px; font-size: 12px;",
+          tags$li("Hypotrochoid / Epitrochoid: compare R and r"),
+          tags$li("Cycloid / Trochoid: test d < r, d = r, and d > r"),
+          tags$li("Evolvent: observe string unwinding from r")
+        ),
+        tags$div(
+          style = "font-size: 11px; color: #64748B; margin-top: 6px;",
+          "UI built with Shiny layout/input widgets & HTML tags."
+        )
+      ),
+      tags$style(HTML("
+        .well {
+          border-color: #E2E8F0;
+          border-radius: 6px;
+        }
+        .shiny-input-container {
+          margin-bottom: 10px;
+        }
+      ")),
+      #end of michele adding
       colourInput(
-        "circle_color",
+        "circle_I",
         "Rolling circle color",
         value = "#3B82F6",
         showColour = "both"
