@@ -415,29 +415,43 @@ fluidPage(
       )
     ),
 
-    mainPanel(
+   mainPanel(
+    div(
+      class = "plot-card",
 
-      div(
-        class = "plot-card",
+      plotOutput(
+        "plot",
+        height = "550px"
+      ),
 
       sliderInput(
-        "time", "Time elapsed",
-        min = 0, max = 10, value = 0, step = 0.1,
-        post = " s"
+        "duration",
+        "Duration to complete the entire curve",
+        min = 1,
+        max = 100,
+        value = 10,
+        step = 1,
+        post = " s",
+        width = "100%"
       ),
-      actionButton("play_pause", "Play", icon = icon("play"))
-    )
-  ),    
-  tags$style(HTML("
-      .curve-description {
-        padding: 10px 12px;
-        margin: 10px 0 20px 0;
-        border-radius: 4px;
-        color: #334155;
-        font-size: 13px;
-        line-height: 1.5;
-      }
-  "))
-  
-)
 
+      sliderInput(
+        "time",
+        "Time elapsed",
+        min = 0,
+        max = 10,
+        value = 0,
+        step = 0.1,
+        post = " s",
+        width = "100%"
+      ),
+
+      actionButton(
+        "play_pause",
+        "Play",
+        icon = icon("play")
+      )
+    )
+  )
+)
+)
