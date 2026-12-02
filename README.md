@@ -1,6 +1,6 @@
 # Stats 20 Shiny App
 
-An interactive R Shiny application for generating cycloidal curves with customizable graphs.
+An interactive R Shiny application for generating cycloidal curves with customizable graphs. The animation features hypotrochoids, epitrochoids, peritrochoids, evolvent/involute, and cycloids
 
 ## Requirements
 
