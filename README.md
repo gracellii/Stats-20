@@ -1,6 +1,14 @@
-# Stats 20 Shiny App
+# Cycloidal Curve Animation
 
 An interactive R Shiny application for generating cycloidal curves with customizable graphs. The animation features hypotrochoids, epitrochoids, peritrochoids, evolvent/involute, and cycloids
+
+## Highlights: App Features
+- Choose between hypotrochoids, epitrochoids, peritrochoids, evolvents (involutes), and cycloids.
+- Adjust the circle radii and tracing point distance to change the curve's shape.
+- Play and pause the animation or move the time slider to view any point in the drawing.
+- Set the animation duration.
+- Choose colors for the curve and rolling circle.
+- See the traced path, the rolling circle and its tracing point, and the fixed circle or baseline where applicable.
 
 ## Requirements
 
@@ -60,3 +68,20 @@ Stats-20/
 ```
 
 > **Note:** Don't run `Rscript server.R` by itself. `server.R` defines the server logic; `shiny::runApp()` starts the complete application using `ui.R` and `server.R` together.
+
+## Demo Pictures
+
+### (Curve Types) Explore different curves!
+<p align="center">
+  <img src="demo/curve-types.png" width="45%" alt="Examples of available curves">
+  <img src="demo/curve-description.png" width="45%" alt="Descriptions">
+</p>
+
+### (Shape Controls) Explore amazing imaginations at your disposal!
+<p align="center">
+  <img src="demo/shape-control.png" width="45%" alt="Changing radii and tracing distance">
+  <img src="demo/midprocess.png" width="45%" alt="Midprocess">
+</p>
+
+### (Animation) Explore a curve mid-process!
+![The curve being drawn](demo/midprocess.gif)
