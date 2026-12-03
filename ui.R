@@ -399,7 +399,23 @@ fluidPage(
         "Trace circumference (d = r)"
       ),
       h4("Appearance"),
-
+#Michele's code
+      selectInput(
+        "art_palette",
+        "Quick art palette",
+        choices = c(
+          "Manual pick" = "manual",
+          "Sunset Coral & Navy" = "sunset",
+          "Mint & Plum" = "mint_plum",
+          "Gold & Teal" = "gold_teal"
+        )
+      ),
+      tags$div(
+        class = "art-tip-box",
+        tags$strong("Art Tip: "),
+        "Pick two colors that contrast so the loops ",
+        "and overlapping lines are easy to see while it draws."
+      ),#End of Michele's code
       colourInput(
         "circle_color",
         "Rolling circle color",
