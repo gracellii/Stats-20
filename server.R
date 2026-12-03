@@ -163,7 +163,33 @@ function(input, output, session) {
       value = input$r
     )
   })
+#Michele's code
+  observeEvent(input$art_palette, {
+    if (input$art_palette == "manual") {
+      return()
+    } else if (input$art_palette == "sunset") {
+      circle_col <- "#1E3A8A"
+      curve_col <- "#F97316"
+    } else if (input$art_palette == "mint_plum") {
+      circle_col <- "#6D28D9"
+      curve_col <- "#10B981"
+    } else if (input$art_palette == "gold_teal") {
+      circle_col <- "#0F766E"
+      curve_col <- "#EAB308"
+    }
 
+    updateColourInput(
+      session,
+      "circle_color",
+      value = circle_col
+    )
+    updateColourInput(
+      session,
+      "curve_color",
+      value = curve_col
+    )
+  }, ignoreInit = TRUE )#End of Michele's code
+  
   full_curve <- reactive({
     R <- input$R
     r <- input$r
