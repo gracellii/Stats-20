@@ -84,4 +84,6 @@ Stats-20/
 </p>
 
 ### (Animation) Explore a curve mid-process!
-![The curve being drawn](demo/midprocess.gif)
+<p align="center">
+  <img src="demo/midprocess.gif" width="45%" alt="Midprocess">
+</p>
